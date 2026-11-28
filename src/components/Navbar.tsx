@@ -70,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Utilitaires */}
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center justify-end gap-1.5 max-w-full">
           {/* Niveau de difficulté */}
           <div className="flex items-center bg-slate-800/80 p-0.5 rounded-lg border border-slate-700/50">
             {(['rookie', 'amateur', 'pro', 'legendaire'] as DifficultyLevel[]).map((lvl) => (
