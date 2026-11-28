@@ -71,11 +71,11 @@ export const MatchSummary: React.FC<MatchSummaryProps> = ({
 
         {sortedPlayers.length > 1 && (
           <div className="w-full mb-8 space-y-2">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono mb-2">Classement Final</h4>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 font-mono mb-2">Classement Final</h4>
             {sortedPlayers.slice(1).map((p, idx) => (
               <div key={p.id} className="flex items-center justify-between p-3 bg-slate-950/50 rounded-2xl border border-slate-800/80 text-sm">
                 <div className="flex items-center space-x-3 text-slate-300 font-bold">
-                  <span className="text-slate-500 font-mono w-4">{idx + 2}.</span>
+                  <span className="text-slate-400 font-mono w-4">{idx + 2}.</span>
                   <span className="text-lg">{p.avatar}</span>
                   <span>{p.name}</span>
                 </div>

@@ -51,7 +51,7 @@ export const KeyboardHints: React.FC<KeyboardHintsProps> = ({ isVisible }) => {
               }, {})
             ).map(([category, hints]) => (
               <div key={category}>
-                <div className="text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-1.5">{category}</div>
+                <div className="text-[10px] uppercase font-bold tracking-widest text-slate-400 mb-1.5">{category}</div>
                 <div className="space-y-1">
                   {hints.map((h) => (
                     <div key={h.keys} className="flex items-center justify-between text-xs">

@@ -50,7 +50,7 @@ function StatCard({ icon, label, value, color, subtitle }: { icon: React.ReactNo
     <div className="bg-slate-850 p-4 rounded-2xl border border-slate-800 flex flex-col justify-between">
       <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">{icon}<span>{label}</span></span>
       <span className={`text-3xl font-black font-mono mt-2 ${color}`}>{value}</span>
-      {subtitle && <span className="text-xs text-slate-500 font-mono">{subtitle}</span>}
+      {subtitle && <span className="text-xs text-slate-400 font-mono">{subtitle}</span>}
     </div>
   );
 }

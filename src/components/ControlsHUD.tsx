@@ -142,7 +142,7 @@ export const ControlsHUD: React.FC<ControlsHUDProps> = ({
               </span>
             </div>
             <input type="range" min="-0.8" max="0.8" step="0.05" disabled={isRolling} value={shot.startPosition} onChange={(e) => onUpdateShot({ ...shot, startPosition: parseFloat(e.target.value) })} className="w-full accent-cyan-400 bg-slate-700 h-2 rounded-lg cursor-pointer" />
-            <div className="flex justify-between text-[10px] text-slate-500 mt-1 font-mono uppercase">
+            <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono uppercase">
               <span>◄ Gouttière G</span><span>Centre</span><span>Gouttière D ►</span>
             </div>
           </div>
@@ -159,7 +159,7 @@ export const ControlsHUD: React.FC<ControlsHUDProps> = ({
               </span>
             </div>
             <input type="range" min="-15" max="15" step="0.5" disabled={isRolling} value={shot.aimAngle} onChange={(e) => onUpdateShot({ ...shot, aimAngle: parseFloat(e.target.value) })} className="w-full accent-amber-400 bg-slate-700 h-2 rounded-lg cursor-pointer" />
-            <div className="flex justify-between text-[10px] text-slate-500 mt-1 font-mono uppercase">
+            <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono uppercase">
               <span>◄ À gauche</span><span>Droit devant</span><span>À droite ►</span>
             </div>
           </div>
@@ -168,7 +168,7 @@ export const ControlsHUD: React.FC<ControlsHUDProps> = ({
           <div className="bg-slate-850 p-4 rounded-2xl border border-slate-800">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300">Contrôles rapides tactile / souris</span>
-              <span className="text-[10px] text-slate-500 font-mono">Double-tap sur la piste = lancer</span>
+              <span className="text-[10px] text-slate-400 font-mono">Double-tap sur la piste = lancer</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button disabled={isRolling} onClick={() => updateShot({ startPosition: 0, aimAngle: 0, spin: 0 })} className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold border border-slate-700">Coup droit</button>

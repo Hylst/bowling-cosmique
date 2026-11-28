@@ -74,7 +74,7 @@ export const SplitChallenges: React.FC<SplitChallengesProps> = ({
               </div>
 
               <div className="my-4 bg-slate-900 py-4 px-2 rounded-2xl border border-slate-800 flex flex-col items-center shadow-inner">
-                <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2">Disposition</span>
+                <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-2">Disposition</span>
                 <div className="space-y-1 w-full max-w-[140px]">
                   <div className="flex justify-around">
                     {[7, 8, 9, 10].map((pid) => renderMiniPin(pid, split.activePins.includes(pid)))}

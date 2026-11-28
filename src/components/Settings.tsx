@@ -106,7 +106,7 @@ export const Settings: React.FC<SettingsProps> = ({
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] text-slate-500 mt-3 leading-relaxed">
+              <p className="text-[11px] text-slate-400 mt-3 leading-relaxed">
                 Le niveau Élevé active le bloom lumineux, les particules d'impact, la secousse de caméra, les reflets polis et les motifs de boule haute-fidélité.
               </p>
             </div>
@@ -122,7 +122,7 @@ export const Settings: React.FC<SettingsProps> = ({
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-sm text-slate-300 block">Afficher les raccourcis clavier</span>
-                  <span className="text-[11px] text-slate-500">Affiche une fenêtre d'aide contextuelle</span>
+                  <span className="text-[11px] text-slate-400">Affiche une fenêtre d'aide contextuelle</span>
                 </div>
                 <button
                   onClick={onToggleKeyboardHints}

@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <h1 className="text-lg sm:text-xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-amber-400 leading-tight">
               BOWLING <span className="text-[10px] font-semibold px-1.5 py-0.5 bg-red-500/20 text-red-400 rounded-full border border-red-500/30 align-middle">COSMIQUE</span>
             </h1>
-            <p className="text-[10px] text-slate-500 leading-tight">Créé par <span className="text-slate-400 font-semibold">Hylst - Geoffroy</span> avec l'aide d'une IA</p>
+            <p className="text-[10px] text-slate-400 leading-tight">Créé par <span className="text-slate-400 font-semibold">Hylst - Geoffroy</span> avec l'aide d'une IA</p>
           </div>
         </div>
 

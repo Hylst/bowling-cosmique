@@ -91,7 +91,7 @@ function formatRoll(roll?: number | 'X' | '/', isSplit?: boolean) {
   if (roll === undefined || roll === null) return '';
   if (roll === 'X') return <span className="text-amber-400 font-black text-sm drop-shadow">X</span>;
   if (roll === '/') return <span className="text-blue-400 font-black text-sm drop-shadow">/</span>;
-  if (roll === 0) return <span className="text-slate-500">-</span>;
+  if (roll === 0) return <span className="text-slate-400">-</span>;
   if (isSplit && typeof roll === 'number') {
     return <span className="inline-flex items-center justify-center w-5 h-5 rounded-full border border-purple-500/80 bg-purple-500/10 text-purple-300 font-bold text-[10px]">{roll}</span>;
   }

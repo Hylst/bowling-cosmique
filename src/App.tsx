@@ -480,7 +480,7 @@ export function App() {
               </div>
             </div>
             <div className="space-y-3 mb-8">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono">Joueurs Inscrits</h3>
+              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 font-mono">Joueurs Inscrits</h3>
               {players.map((p, idx) => (
                 <div key={p.id} className="flex items-center justify-between bg-slate-850 p-4 rounded-2xl border border-slate-800 shadow-sm">
                   <div className="flex items-center space-x-3">
@@ -489,7 +489,7 @@ export function App() {
                     <span className="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-md font-mono">Joueur #{idx + 1}</span>
                   </div>
                   {players.length > 1 && (
-                    <button onClick={() => handleRemovePlayer(p.id)} className="text-slate-500 hover:text-rose-500 p-2 rounded-xl hover:bg-rose-500/10 transition-colors" title="Retirer"><Trash2 className="w-5 h-5" /></button>
+                    <button onClick={() => handleRemovePlayer(p.id)} className="text-slate-400 hover:text-rose-500 p-2 rounded-xl hover:bg-rose-500/10 transition-colors" title="Retirer"><Trash2 className="w-5 h-5" /></button>
                   )}
                 </div>
               ))}
