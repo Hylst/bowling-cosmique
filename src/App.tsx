@@ -496,7 +496,7 @@ export function App() {
             </div>
             {players.length < 4 && (
               <form onSubmit={handleAddPlayer} className="flex gap-3 mb-8 bg-slate-950/40 p-3 rounded-2xl border border-slate-800/80">
-                <input type="text" placeholder="Nom du joueur..." value={newPlayerName} onChange={(e) => setNewPlayerName(e.target.value)} maxLength={16} className="bg-slate-850 text-white font-bold px-4 py-3 rounded-xl flex-1 border border-slate-700/80 focus:border-amber-500 outline-none text-sm" />
+                <input type="text" placeholder="Nom du joueur..." value={newPlayerName} onChange={(e) => setNewPlayerName(e.target.value)} maxLength={16} className="bg-slate-850 text-white font-bold px-4 py-3 rounded-xl flex-1 min-w-0 border border-slate-700/80 focus:border-amber-500 outline-none text-sm" />
                 <button type="submit" className="bg-blue-600 hover:bg-blue-500 text-white font-black px-5 py-3 rounded-xl transition-colors flex items-center space-x-2 text-sm cursor-pointer shadow"><UserPlus className="w-4 h-4" /><span>Ajouter</span></button>
               </form>
             )}
