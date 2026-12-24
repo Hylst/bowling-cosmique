@@ -110,7 +110,7 @@ export const ALLEY_THEMES: AlleyTheme[] = [
   },
   {
     id: 'cyber-alley',
-    name: 'Allée Cyberpunk Néon',
+    name: 'Allée Cyberpunk',
     laneColor: '#065F46',
     gutterColor: '#04052E',
     pinDeckColor: '#10B981',
