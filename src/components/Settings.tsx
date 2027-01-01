@@ -45,7 +45,7 @@ export const Settings: React.FC<SettingsProps> = ({
             </div>
             <h2 className="text-xl font-black text-white uppercase">Paramètres du Jeu</h2>
           </div>
-          <button onClick={onClose} className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-xl transition-colors">
+          <button type="button" onClick={onClose} aria-label="Fermer les paramètres" className="min-h-11 min-w-11 flex items-center justify-center p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-xl transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -61,8 +61,10 @@ export const Settings: React.FC<SettingsProps> = ({
               <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-300">Source sonore</span>
                 <button
+                  type="button"
                   onClick={onToggleMute}
-                  className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                  aria-pressed={!isMuted}
+                  className={`min-h-11 flex items-center space-x-2 px-3 py-2 rounded-lg text-xs font-bold transition-colors ${
                     isMuted ? 'bg-red-500/20 text-red-400 border border-red-500/40' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
                   }`}
                 >
@@ -72,11 +74,11 @@ export const Settings: React.FC<SettingsProps> = ({
               </div>
               <div>
                 <div className="flex justify-between mb-1.5"><span className="text-xs text-slate-400">Volume Musique</span><span className="text-xs font-mono text-amber-400">{Math.round(musicVolume * 100)}%</span></div>
-                <input type="range" min="0" max="100" value={musicVolume * 100} onChange={(e) => onMusicVolumeChange(parseInt(e.target.value) / 100)} className="w-full accent-amber-400 bg-slate-700 h-2 rounded-lg cursor-pointer" />
+                <input type="range" min="0" max="100" value={musicVolume * 100} onChange={(e) => onMusicVolumeChange(parseInt(e.target.value) / 100)} className="touch-range w-full cursor-pointer" style={{ '--range-color': '#fbbf24' } as React.CSSProperties} aria-label="Volume musique" />
               </div>
               <div>
                 <div className="flex justify-between mb-1.5"><span className="text-xs text-slate-400">Volume Effets (bruitages)</span><span className="text-xs font-mono text-amber-400">{Math.round(effectsVolume * 100)}%</span></div>
-                <input type="range" min="0" max="100" value={effectsVolume * 100} onChange={(e) => onEffectsVolumeChange(parseInt(e.target.value) / 100)} className="w-full accent-amber-400 bg-slate-700 h-2 rounded-lg cursor-pointer" />
+                <input type="range" min="0" max="100" value={effectsVolume * 100} onChange={(e) => onEffectsVolumeChange(parseInt(e.target.value) / 100)} className="touch-range w-full cursor-pointer" style={{ '--range-color': '#fbbf24' } as React.CSSProperties} aria-label="Volume des effets" />
               </div>
             </div>
           </section>
@@ -125,17 +127,22 @@ export const Settings: React.FC<SettingsProps> = ({
                   <span className="text-[11px] text-slate-400">Affiche une fenêtre d'aide contextuelle</span>
                 </div>
                 <button
+                  type="button"
                   onClick={onToggleKeyboardHints}
-                  className={`relative w-12 h-6 rounded-full transition-colors ${showKeyboardHints ? 'bg-amber-500' : 'bg-slate-700'}`}
+                  aria-label="Afficher les raccourcis clavier"
+                  aria-pressed={showKeyboardHints}
+                  className="min-h-11 min-w-11 flex items-center justify-center"
                 >
-                  <span className={`absolute top-0.5 w-5 h-5 bg-white rounded-full transition-transform ${showKeyboardHints ? 'translate-x-6' : 'translate-x-0.5'}`} />
+                  <span className={`relative w-12 h-6 rounded-full transition-colors ${showKeyboardHints ? 'bg-amber-500' : 'bg-slate-700'}`}>
+                    <span className={`absolute top-0.5 w-5 h-5 bg-white rounded-full transition-transform ${showKeyboardHints ? 'translate-x-6' : 'translate-x-0.5'}`} />
+                  </span>
                 </button>
               </div>
             </div>
           </section>
 
           {/* Raccourcis clavier */}
-          <section>
+          <section className="coarse-hidden">
             <div className="flex items-center space-x-2 mb-3">
               <Keyboard className="w-5 h-5 text-purple-400" />
               <h3 className="text-sm font-extrabold uppercase tracking-widest text-slate-300">Raccourcis Clavier</h3>

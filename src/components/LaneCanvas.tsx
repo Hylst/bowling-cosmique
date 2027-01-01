@@ -783,7 +783,8 @@ export const LaneCanvas: React.FC<LaneCanvasProps> = ({
 
       {!isRolling && (
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/75 backdrop-blur-md px-4 py-2 rounded-2xl border border-slate-700 text-white text-[11px] font-semibold z-20 pointer-events-none shadow-xl text-center max-w-[90%]">
-          Souris / tactile : glissez en bas pour la position, au centre pour viser, en haut pour l'effet. Double-tap ou double-clic pour lancer.
+          <span className="hint-fine">Souris : glissez en bas pour la position, au centre pour viser, en haut pour l'effet. Double-clic pour lancer.</span>
+          <span className="hint-coarse">Glissez pour viser et régler l'effet. Touchez deux fois pour lancer.</span>
         </div>
       )}
     </div>

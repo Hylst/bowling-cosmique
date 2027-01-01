@@ -26,7 +26,7 @@ export const KeyboardHints: React.FC<KeyboardHintsProps> = ({ isVisible }) => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 z-30 animate-fade-in">
+    <div className="fixed bottom-4 left-4 z-30 animate-fade-in coarse-hidden">
       <div className="bg-slate-900/95 backdrop-blur-xl border border-slate-700 rounded-2xl shadow-2xl overflow-hidden max-w-xs transition-all">
         <button
           onClick={() => setIsExpanded(!isExpanded)}

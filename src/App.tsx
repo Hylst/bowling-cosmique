@@ -150,7 +150,12 @@ export function App() {
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement) return;
-      if (isSettingsOpen && e.key === 'Escape') { setIsSettingsOpen(false); return; }
+      if (e.key === 'Escape') {
+        if (isSettingsOpen) { setIsSettingsOpen(false); return; }
+        if (isShopOpen) { setIsShopOpen(false); return; }
+        if (isStatsOpen) { setIsStatsOpen(false); return; }
+        if (isReplayOpen) { setIsReplayOpen(false); return; }
+      }
       switch (e.key.toLowerCase()) {
         case 'c': setCameraView((prev) => (prev === 'bowler' ? 'ball' : prev === 'ball' ? 'overhead' : 'bowler')); break;
         case 'f': handleToggleFullscreen(); break;
@@ -173,7 +178,7 @@ export function App() {
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [isSettingsOpen, currentMode]);
+  }, [isSettingsOpen, isShopOpen, isStatsOpen, isReplayOpen, currentMode]);
 
   const updateCoins = useCallback((newCoins: number) => {
     setStats((prev) => { const next = { ...prev, coins: newCoins }; saveStats(next); return next; });
@@ -210,6 +215,7 @@ export function App() {
   };
 
   const handleStartClassicMatch = () => {
+    window.scrollTo(0, 0);
     setIsMatchSetup(false);
     setActivePlayerIndex(0); setCurrentFrameIndex(1); setCurrentRollInFrame(1);
     setPinsKnockedSoFarInFrame(0); setAnnouncement(null); setShowMatchSummary(false); setHasRecentThrow(false);
@@ -223,6 +229,7 @@ export function App() {
 
   const handleSelectMode = (mode: GameMode) => {
     soundEngine.playClick();
+    window.scrollTo(0, 0);
     setCurrentMode(mode); setAnnouncement(null); setShowMatchSummary(false); setHasRecentThrow(false);
     if (simTimerRef.current) clearInterval(simTimerRef.current);
     setIsRolling(false);
@@ -469,40 +476,40 @@ export function App() {
         onOpenSettings={() => setIsSettingsOpen(true)}
       />
 
-      <main className="max-w-7xl mx-auto px-4 pt-6">
+      <main className="max-w-7xl mx-auto px-3 sm:px-4 pt-4 sm:pt-6">
         {currentMode === 'classic' && isMatchSetup ? (
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto text-white shadow-2xl animate-scale-up my-8">
-            <div className="flex items-center space-x-4 mb-6 pb-4 border-b border-slate-800">
-              <div className="p-4 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl shadow-lg shadow-indigo-500/25"><Users className="w-8 h-8 text-white" /></div>
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-black tracking-wide uppercase">Configuration du Tournoi</h2>
-                <p className="text-sm text-slate-400 mt-0.5">Configurez votre équipe multijoueur (jusqu'à 4 joueurs)</p>
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-10 max-w-2xl mx-auto text-white shadow-2xl animate-scale-up my-4 sm:my-8">
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:space-x-4 sm:gap-0 mb-6 pb-4 border-b border-slate-800">
+              <div className="shrink-0 p-3 sm:p-4 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl shadow-lg shadow-indigo-500/25"><Users className="w-7 h-7 sm:w-8 sm:h-8 text-white" /></div>
+              <div className="min-w-0">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-black tracking-wide uppercase break-words">Configuration du Tournoi</h2>
+                <p className="text-xs sm:text-sm text-slate-400 mt-0.5">Configurez votre équipe multijoueur (jusqu'à 4 joueurs)</p>
               </div>
             </div>
             <div className="space-y-3 mb-8">
               <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 font-mono">Joueurs Inscrits</h3>
               {players.map((p, idx) => (
-                <div key={p.id} className="flex items-center justify-between bg-slate-850 p-4 rounded-2xl border border-slate-800 shadow-sm">
-                  <div className="flex items-center space-x-3">
-                    <span className="text-2xl">{p.avatar}</span>
-                    <span className="font-black text-lg text-slate-100">{p.name}</span>
-                    <span className="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-md font-mono">Joueur #{idx + 1}</span>
+                <div key={p.id} className="flex flex-wrap items-center justify-between gap-2 bg-slate-850 p-3 sm:p-4 rounded-2xl border border-slate-800 shadow-sm">
+                  <div className="flex min-w-0 items-center space-x-2 sm:space-x-3">
+                    <span className="text-xl sm:text-2xl">{p.avatar}</span>
+                    <span className="font-black text-base sm:text-lg text-slate-100 truncate">{p.name}</span>
+                    <span className="text-[10px] sm:text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-md font-mono">Joueur #{idx + 1}</span>
                   </div>
                   {players.length > 1 && (
-                    <button onClick={() => handleRemovePlayer(p.id)} className="text-slate-400 hover:text-rose-500 p-2 rounded-xl hover:bg-rose-500/10 transition-colors" title="Retirer"><Trash2 className="w-5 h-5" /></button>
+                    <button type="button" onClick={() => handleRemovePlayer(p.id)} aria-label={`Retirer ${p.name}`} className="min-h-11 min-w-11 flex items-center justify-center text-slate-400 hover:text-rose-500 p-2 rounded-xl hover:bg-rose-500/10 transition-colors" title="Retirer"><Trash2 className="w-5 h-5" /></button>
                   )}
                 </div>
               ))}
             </div>
             {players.length < 4 && (
-              <form onSubmit={handleAddPlayer} className="flex gap-3 mb-8 bg-slate-950/40 p-3 rounded-2xl border border-slate-800/80">
-                <input type="text" placeholder="Nom du joueur..." value={newPlayerName} onChange={(e) => setNewPlayerName(e.target.value)} maxLength={16} className="bg-slate-850 text-white font-bold px-4 py-3 rounded-xl flex-1 min-w-0 border border-slate-700/80 focus:border-amber-500 outline-none text-sm" />
-                <button type="submit" className="bg-blue-600 hover:bg-blue-500 text-white font-black px-5 py-3 rounded-xl transition-colors flex items-center space-x-2 text-sm cursor-pointer shadow"><UserPlus className="w-4 h-4" /><span>Ajouter</span></button>
+              <form onSubmit={handleAddPlayer} className="flex flex-col gap-2 sm:flex-row sm:gap-3 mb-8 bg-slate-950/40 p-3 rounded-2xl border border-slate-800/80">
+                <input type="text" placeholder="Nom du joueur..." value={newPlayerName} onChange={(e) => setNewPlayerName(e.target.value)} maxLength={16} className="min-h-11 bg-slate-850 text-white font-bold px-4 py-3 rounded-xl flex-1 min-w-0 border border-slate-700/80 focus:border-amber-500 outline-none text-sm" />
+                <button type="submit" className="min-h-11 bg-blue-600 hover:bg-blue-500 text-white font-black px-5 py-3 rounded-xl transition-colors flex items-center justify-center space-x-2 text-sm cursor-pointer shadow"><UserPlus className="w-4 h-4" /><span>Ajouter</span></button>
               </form>
             )}
-            <button onClick={handleStartClassicMatch} className="w-full py-5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xl rounded-2xl shadow-xl shadow-amber-500/20 uppercase tracking-widest transition-transform active:scale-95 flex items-center justify-center space-x-3 cursor-pointer border border-amber-300">
+            <button type="button" onClick={handleStartClassicMatch} className="min-h-14 w-full py-4 sm:py-5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-base sm:text-xl rounded-2xl shadow-xl shadow-amber-500/20 uppercase tracking-wider sm:tracking-widest transition-transform active:scale-95 flex items-center justify-center space-x-2 sm:space-x-3 cursor-pointer border border-amber-300">
               <span>🎳 LANCER LE MATCH !</span>
-              <Play className="w-6 h-6 fill-current" />
+              <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
             </button>
           </div>
         ) : (
@@ -522,12 +529,12 @@ export function App() {
             )}
             {currentMode === 'classic' && !isMatchSetup && <Scoreboard players={players} activePlayerId={players[activePlayerIndex]?.id || 'p1'} currentFrameIndex={currentFrameIndex} />}
             {currentMode === 'practice' && (
-              <div className="bg-slate-900 border border-slate-800 p-4 rounded-3xl mb-4 max-w-4xl mx-auto flex items-center justify-between text-white shadow-lg">
-                <div className="flex items-center space-x-3">
+              <div className="bg-slate-900 border border-slate-800 p-4 rounded-3xl mb-4 max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3 text-white shadow-lg">
+                <div className="flex min-w-0 items-center space-x-3">
                   <span className="text-2xl">🛠️</span>
-                  <div><h3 className="font-extrabold text-base">Piste d'Entraînement</h3><p className="text-xs text-slate-400">Expérimentez librement avec les revêtements et les vitesses</p></div>
+                  <div className="min-w-0"><h3 className="font-extrabold text-base">Piste d'Entraînement</h3><p className="text-xs text-slate-400">Expérimentez librement avec les revêtements et les vitesses</p></div>
                 </div>
-                <button onClick={() => { setPins(initPins()); setAnnouncement({ text: 'QUILLES RÉINITIALISÉES', subtext: 'Configuration 10 quilles fraîche', color: 'from-blue-400 to-cyan-500' }); }} className="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 font-black text-xs uppercase tracking-wider rounded-xl shadow flex items-center space-x-1.5 cursor-pointer">
+                <button type="button" onClick={() => { setPins(initPins()); setAnnouncement({ text: 'QUILLES RÉINITIALISÉES', subtext: 'Configuration 10 quilles fraîche', color: 'from-blue-400 to-cyan-500' }); }} className="min-h-11 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 font-black text-xs uppercase tracking-wider rounded-xl shadow flex items-center space-x-1.5 cursor-pointer">
                   <RefreshCw className="w-3.5 h-3.5 animate-spin-slow" /><span>Restaurer</span>
                 </button>
               </div>
@@ -549,7 +556,7 @@ export function App() {
               />
               {hasRecentThrow && !isRolling && replayBuffer.length > 0 && (
                 <div className="absolute top-4 right-4 z-20 animate-bounce">
-                  <button onClick={() => setIsReplayOpen(true)} className="bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-black px-4 py-2.5 rounded-2xl shadow-xl shadow-red-600/30 flex items-center space-x-2 text-xs uppercase tracking-wider border border-red-400 cursor-pointer">
+                  <button type="button" onClick={() => setIsReplayOpen(true)} className="min-h-11 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-black px-4 py-2.5 rounded-2xl shadow-xl shadow-red-600/30 flex items-center space-x-2 text-xs uppercase tracking-wider border border-red-400 cursor-pointer">
                     <Film className="w-4 h-4" /><span>Replay Ralenti</span>
                   </button>
                 </div>

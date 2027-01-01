@@ -93,46 +93,46 @@ export const ControlsHUD: React.FC<ControlsHUDProps> = ({
   const nudgeSpin = (amount: number) => updateShot({ spin: clamp(shot.spin + amount, -100, 100) });
 
   return (
-    <div className="bg-slate-900/95 border border-slate-800 backdrop-blur-xl rounded-3xl p-5 shadow-2xl text-white max-w-4xl mx-auto w-full mb-6">
-      <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4 flex-wrap gap-2">
-        <div className="flex items-center space-x-3">
-          <div className="p-2 bg-gradient-to-tr from-amber-500 to-red-600 rounded-xl shadow-md">
+    <div className="bg-slate-900/95 border border-slate-800 backdrop-blur-xl rounded-3xl p-4 sm:p-5 shadow-2xl text-white max-w-4xl mx-auto w-full mb-6">
+      <div className="flex flex-col items-start gap-3 pb-3 border-b border-slate-800 mb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-center space-x-3">
+          <div className="shrink-0 p-2 bg-gradient-to-tr from-amber-500 to-red-600 rounded-xl shadow-md">
             <Target className="w-5 h-5 text-white" />
           </div>
-          <div>
-            <h3 className="font-black text-lg tracking-wide uppercase">Panneau de Visée & Puissance</h3>
+          <div className="min-w-0">
+            <h3 className="font-black text-base sm:text-lg tracking-wide uppercase">Panneau de Visée & Puissance</h3>
             <p className="text-xs text-slate-400">
               Équipé : <span className="font-bold text-amber-400">{ballSpec.name}</span> ({ballSpec.weight} lbs)
             </p>
           </div>
         </div>
 
-        <div className="flex items-center space-x-2 flex-wrap gap-1.5">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           {canReset && (
-            <button onClick={onResetPins} className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold border border-slate-700 transition-colors">
+            <button type="button" onClick={onResetPins} className="min-h-11 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold border border-slate-700 transition-colors">
               ♻️ Réinitialiser
             </button>
           )}
-          <button onClick={onChangeCamera} className="px-3 py-1.5 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 rounded-lg text-xs font-bold border border-blue-500/30 transition-all flex items-center space-x-1">
+          <button type="button" onClick={onChangeCamera} className="min-h-11 px-3 py-2 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 rounded-lg text-xs font-bold border border-blue-500/30 transition-all flex items-center space-x-1">
             <Eye className="w-3.5 h-3.5" />
             <span>Cam : {cameraLabels[cameraView] || cameraView}</span>
           </button>
-          <div className="bg-slate-800 p-1 rounded-lg flex items-center space-x-1 text-xs font-bold">
-            <button onClick={() => { setControlMode('manual'); setTimedState('idle'); }} className={`px-2.5 py-1 rounded-md transition-all ${controlMode === 'manual' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`}>
+          <div className="flex flex-1 items-center space-x-1 bg-slate-800 p-1 rounded-lg text-xs font-bold sm:flex-none">
+            <button type="button" onClick={() => { setControlMode('manual'); setTimedState('idle'); }} aria-pressed={controlMode === 'manual'} className={`min-h-11 flex-1 sm:flex-none px-3 py-2 rounded-md transition-all ${controlMode === 'manual' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`}>
               Curseurs
             </button>
-            <button onClick={() => { setControlMode('timed'); setTimedState('idle'); }} className={`px-2.5 py-1 rounded-md transition-all ${controlMode === 'timed' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`}>
-              Jauge (Espace)
+            <button type="button" onClick={() => { setControlMode('timed'); setTimedState('idle'); }} aria-pressed={controlMode === 'timed'} className={`min-h-11 flex-1 sm:flex-none px-3 py-2 rounded-md transition-all ${controlMode === 'timed' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`}>
+              Jauge
             </button>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
         <div className="lg:col-span-7 space-y-4">
           {/* Position de départ */}
           <div className="bg-slate-850 p-4 rounded-2xl border border-slate-800">
-            <div className="flex justify-between items-center mb-2">
+            <div className="flex flex-wrap justify-between items-center gap-1 mb-1">
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300 flex items-center space-x-2">
                 <MoveHorizontal className="w-4 h-4 text-cyan-400" />
                 <span>Étape 1 : Position sur la piste</span>
@@ -141,7 +141,7 @@ export const ControlsHUD: React.FC<ControlsHUDProps> = ({
                 {shot.startPosition < 0 ? `Gauche ${Math.abs(Math.round(shot.startPosition * 10))}` : shot.startPosition > 0 ? `Droite ${Math.round(shot.startPosition * 10)}` : 'Centre'}
               </span>
             </div>
-            <input type="range" min="-0.8" max="0.8" step="0.05" disabled={isRolling} value={shot.startPosition} onChange={(e) => onUpdateShot({ ...shot, startPosition: parseFloat(e.target.value) })} className="w-full accent-cyan-400 bg-slate-700 h-2 rounded-lg cursor-pointer" />
+            <input type="range" min="-0.8" max="0.8" step="0.05" disabled={isRolling} value={shot.startPosition} onChange={(e) => onUpdateShot({ ...shot, startPosition: parseFloat(e.target.value) })} className="touch-range w-full cursor-pointer" style={{ '--range-color': '#22d3ee' } as React.CSSProperties} aria-label="Position sur la piste" />
             <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono uppercase">
               <span>◄ Gouttière G</span><span>Centre</span><span>Gouttière D ►</span>
             </div>
@@ -149,7 +149,7 @@ export const ControlsHUD: React.FC<ControlsHUDProps> = ({
 
           {/* Angle de visée */}
           <div className="bg-slate-850 p-4 rounded-2xl border border-slate-800">
-            <div className="flex justify-between items-center mb-2">
+            <div className="flex flex-wrap justify-between items-center gap-1 mb-1">
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300 flex items-center space-x-2">
                 <Target className="w-4 h-4 text-amber-400" />
                 <span>Étape 2 : Angle de visée</span>
@@ -158,7 +158,7 @@ export const ControlsHUD: React.FC<ControlsHUDProps> = ({
                 {shot.aimAngle < 0 ? `◄ ${Math.abs(shot.aimAngle)}°` : shot.aimAngle > 0 ? `${shot.aimAngle}° ►` : '0° Droit'}
               </span>
             </div>
-            <input type="range" min="-15" max="15" step="0.5" disabled={isRolling} value={shot.aimAngle} onChange={(e) => onUpdateShot({ ...shot, aimAngle: parseFloat(e.target.value) })} className="w-full accent-amber-400 bg-slate-700 h-2 rounded-lg cursor-pointer" />
+            <input type="range" min="-15" max="15" step="0.5" disabled={isRolling} value={shot.aimAngle} onChange={(e) => onUpdateShot({ ...shot, aimAngle: parseFloat(e.target.value) })} className="touch-range w-full cursor-pointer" style={{ '--range-color': '#fbbf24' } as React.CSSProperties} aria-label="Angle de visée" />
             <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono uppercase">
               <span>◄ À gauche</span><span>Droit devant</span><span>À droite ►</span>
             </div>
@@ -166,25 +166,25 @@ export const ControlsHUD: React.FC<ControlsHUDProps> = ({
 
           {/* Contrôles rapides souris/tactile */}
           <div className="bg-slate-850 p-4 rounded-2xl border border-slate-800">
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300">Contrôles rapides tactile / souris</span>
-              <span className="text-[10px] text-slate-400 font-mono">Double-tap sur la piste = lancer</span>
+              <span className="text-[10px] text-slate-400 font-mono">Touchez deux fois la piste pour lancer</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <button disabled={isRolling} onClick={() => updateShot({ startPosition: 0, aimAngle: 0, spin: 0 })} className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold border border-slate-700">Coup droit</button>
-              <button disabled={isRolling} onClick={() => updateShot({ startPosition: -0.45, aimAngle: 5, spin: 55 })} className="px-3 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 disabled:opacity-50 text-purple-300 text-xs font-bold border border-purple-500/30">Hook gauche</button>
-              <button disabled={isRolling} onClick={() => updateShot({ startPosition: 0.45, aimAngle: -5, spin: -55 })} className="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 disabled:opacity-50 text-cyan-300 text-xs font-bold border border-cyan-500/30">Hook droit</button>
-              <button disabled={isRolling} onClick={() => updateShot({ power: maxPower })} className="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 disabled:opacity-50 text-rose-300 text-xs font-bold border border-rose-500/30">Puissance max</button>
+              <button type="button" disabled={isRolling} onClick={() => updateShot({ startPosition: 0, aimAngle: 0, spin: 0 })} className="min-h-11 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold border border-slate-700">Coup droit</button>
+              <button type="button" disabled={isRolling} onClick={() => updateShot({ startPosition: -0.45, aimAngle: 5, spin: 55 })} className="min-h-11 px-3 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 disabled:opacity-50 text-purple-300 text-xs font-bold border border-purple-500/30">Hook gauche</button>
+              <button type="button" disabled={isRolling} onClick={() => updateShot({ startPosition: 0.45, aimAngle: -5, spin: -55 })} className="min-h-11 px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 disabled:opacity-50 text-cyan-300 text-xs font-bold border border-cyan-500/30">Hook droit</button>
+              <button type="button" disabled={isRolling} onClick={() => updateShot({ power: maxPower })} className="min-h-11 px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 disabled:opacity-50 text-rose-300 text-xs font-bold border border-rose-500/30">Puissance max</button>
             </div>
-            <div className="grid grid-cols-4 gap-2 mt-3">
-              <button disabled={isRolling} onClick={() => nudgePosition(-0.05)} className="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Pos -</button>
-              <button disabled={isRolling} onClick={() => nudgeAim(-0.5)} className="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Angle -</button>
-              <button disabled={isRolling} onClick={() => nudgePower(2)} className="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Puiss +</button>
-              <button disabled={isRolling} onClick={() => nudgeSpin(-5)} className="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Effet G</button>
-              <button disabled={isRolling} onClick={() => nudgePosition(0.05)} className="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Pos +</button>
-              <button disabled={isRolling} onClick={() => nudgeAim(0.5)} className="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Angle +</button>
-              <button disabled={isRolling} onClick={() => nudgePower(-2)} className="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Puiss -</button>
-              <button disabled={isRolling} onClick={() => nudgeSpin(5)} className="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Effet D</button>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+              <button type="button" disabled={isRolling} onClick={() => nudgePosition(-0.05)} className="min-h-11 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Pos -</button>
+              <button type="button" disabled={isRolling} onClick={() => nudgeAim(-0.5)} className="min-h-11 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Angle -</button>
+              <button type="button" disabled={isRolling} onClick={() => nudgePower(2)} className="min-h-11 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Puiss +</button>
+              <button type="button" disabled={isRolling} onClick={() => nudgeSpin(-5)} className="min-h-11 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Effet G</button>
+              <button type="button" disabled={isRolling} onClick={() => nudgePosition(0.05)} className="min-h-11 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Pos +</button>
+              <button type="button" disabled={isRolling} onClick={() => nudgeAim(0.5)} className="min-h-11 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Angle +</button>
+              <button type="button" disabled={isRolling} onClick={() => nudgePower(-2)} className="min-h-11 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Puiss -</button>
+              <button type="button" disabled={isRolling} onClick={() => nudgeSpin(5)} className="min-h-11 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-xs font-bold">Effet D</button>
             </div>
           </div>
         </div>
@@ -200,7 +200,7 @@ export const ControlsHUD: React.FC<ControlsHUDProps> = ({
                   </span>
                   <span className="font-mono font-bold text-xs text-rose-400">{Math.round(shot.power)}%{maxPower < 100 ? ` (max ${maxPower}%)` : ''}</span>
                 </div>
-                <input type="range" min="20" max={maxPower} step="1" disabled={isRolling} value={Math.min(shot.power, maxPower)} onChange={(e) => onUpdateShot({ ...shot, power: parseFloat(e.target.value) })} className="w-full accent-rose-500 bg-slate-700 h-2 rounded-lg cursor-pointer" />
+                <input type="range" min="20" max={maxPower} step="1" disabled={isRolling} value={Math.min(shot.power, maxPower)} onChange={(e) => onUpdateShot({ ...shot, power: parseFloat(e.target.value) })} className="touch-range w-full cursor-pointer" style={{ '--range-color': '#fb7185' } as React.CSSProperties} aria-label="Puissance" />
               </div>
               <div>
                 <div className="flex justify-between items-center mb-1.5">
@@ -212,7 +212,7 @@ export const ControlsHUD: React.FC<ControlsHUDProps> = ({
                     {shot.spin < 0 ? `Courbe G ${Math.abs(Math.round(shot.spin))}%` : shot.spin > 0 ? `Courbe D ${Math.round(shot.spin)}%` : 'Sans effet'}
                   </span>
                 </div>
-                <input type="range" min="-100" max="100" step="2" disabled={isRolling} value={shot.spin} onChange={(e) => onUpdateShot({ ...shot, spin: parseFloat(e.target.value) })} className="w-full accent-purple-400 bg-slate-700 h-2 rounded-lg cursor-pointer" />
+                <input type="range" min="-100" max="100" step="2" disabled={isRolling} value={shot.spin} onChange={(e) => onUpdateShot({ ...shot, spin: parseFloat(e.target.value) })} className="touch-range w-full cursor-pointer" style={{ '--range-color': '#c084fc' } as React.CSSProperties} aria-label="Effet et courbe" />
               </div>
             </div>
           ) : (
@@ -240,24 +240,24 @@ export const ControlsHUD: React.FC<ControlsHUDProps> = ({
           )}
 
           {isRolling ? (
-            <button disabled className="w-full py-3.5 bg-slate-800 text-slate-400 rounded-2xl font-black uppercase tracking-wider flex items-center justify-center space-x-2 border border-slate-700 animate-pulse shadow-inner">
+            <button type="button" disabled className="min-h-14 w-full py-3.5 bg-slate-800 text-slate-400 rounded-2xl font-black uppercase tracking-wider flex items-center justify-center space-x-2 border border-slate-700 animate-pulse shadow-inner">
               <span className="animate-spin text-amber-400 font-mono">🎳</span>
               <span>Boule en mouvement...</span>
             </button>
           ) : controlMode === 'manual' ? (
-            <button onClick={onThrowBall} className="w-full py-4 bg-gradient-to-r from-amber-500 via-red-500 to-rose-600 hover:from-amber-400 hover:via-red-400 hover:to-rose-500 text-white font-black text-lg rounded-2xl shadow-xl shadow-red-500/25 uppercase tracking-widest transition-all duration-200 active:scale-[0.98] flex items-center justify-center space-x-3 cursor-pointer border border-red-400/40">
+            <button type="button" onClick={onThrowBall} className="min-h-14 w-full py-4 bg-gradient-to-r from-amber-500 via-red-500 to-rose-600 hover:from-amber-400 hover:via-red-400 hover:to-rose-500 text-white font-black text-lg rounded-2xl shadow-xl shadow-red-500/25 uppercase tracking-widest transition-all duration-200 active:scale-[0.98] flex items-center justify-center space-x-3 cursor-pointer border border-red-400/40">
               <span>🎳 LANCER !</span>
               <Play className="w-5 h-5 fill-current" />
             </button>
           ) : (
-            <button onClick={handleTimedStep} className={`w-full py-4 text-white font-black text-base rounded-2xl shadow-xl uppercase tracking-wider transition-all duration-200 active:scale-[0.98] flex items-center justify-center space-x-2 cursor-pointer border ${
+            <button type="button" onClick={handleTimedStep} className={`min-h-14 w-full py-4 text-white font-black text-base rounded-2xl shadow-xl uppercase tracking-wider transition-all duration-200 active:scale-[0.98] flex items-center justify-center space-x-2 cursor-pointer border ${
               timedState === 'idle' ? 'bg-gradient-to-r from-emerald-500 to-teal-600 shadow-emerald-500/25 border-emerald-400/40'
               : timedState === 'power' ? 'bg-gradient-to-r from-rose-500 to-red-600 shadow-rose-500/25 border-rose-400/40 animate-pulse'
               : 'bg-gradient-to-r from-purple-500 to-pink-600 shadow-purple-500/25 border-purple-400/40 animate-pulse'
             }`}>
-              {timedState === 'idle' ? <><Play className="w-5 h-5 fill-current" /><span>Démarrer (Espace)</span></>
-              : timedState === 'power' ? <><Check className="w-5 h-5" /><span>Bloquer Puissance (Espace)</span></>
-              : <><Check className="w-5 h-5" /><span>Bloquer Effet & Lancer !</span></>}
+              {timedState === 'idle' ? <><Play className="w-5 h-5 fill-current" /><span>Démarrer</span></>
+              : timedState === 'power' ? <><Check className="w-5 h-5" /><span>Bloquer la puissance</span></>
+              : <><Check className="w-5 h-5" /><span>Bloquer l'effet et lancer</span></>}
             </button>
           )}
         </div>
